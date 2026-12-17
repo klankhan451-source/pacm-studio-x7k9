@@ -48,7 +48,7 @@ return [
 ["Mistakes","5 Mistakes to Avoid With "+p],
 ["Checklist","The "+p+" Checklist: Save This Pin"],
 ["Before & after","Before & After: "+p+" Transformation"],
-["Worth it?","Is "+p+" Worth It? Honest Review"],
+["Worth it?",p+": Is It Worth It? Honest Review"],
 ["Budget","Budget "+p+" Ideas That Look Expensive"],
 ["Secrets","What Nobody Tells You About "+p],
 ["Step by step","Step-by-Step "+p+" Plan ("+C(a)+")"],
@@ -79,7 +79,7 @@ var kw=c.kw[seed%c.kw.length],kw2=c.kw[(seed+2)%c.kw.length],kw3=c.kw[(seed+4)%c
 var board=c.boards[seed%c.boards.length],angle=c.angles[seed%c.angles.length];
 var link=(typeof setup!=="undefined"&&setup.link&&setup.link.trim())?setup.link.trim():"(add your affiliate link in setup above)";
 var goal=(typeof setup!=="undefined"&&setup.goal)?setup.goal:"affiliate sales";
-var desc=title+" — made for "+c.who+". If you are searching for "+kw+", "+kw2+" or "+kw3+", this "+angle+" guide shows you exactly where to start, what to avoid, and why "+p+" is my recommended pick. Tap through for the full breakdown, honest pros and cons, and the link to check the latest price. Save this Pin so you can find it later!";
+var desc=title+" — made for "+c.who+". If you are searching for "+kw+", "+kw2+" or "+kw3+", this "+angle+" guide shows you exactly where to start, what to avoid, and why I recommend "+p+" for this. Tap through for the full breakdown, honest pros and cons, and the link to check the latest price. Save this Pin so you can find it later!";
 var post="📌 PIN TITLE\n"+title+"\n\n📝 DESCRIPTION (copy into Pinterest)\n"+desc+"\n\n#ad · I may earn a commission from qualifying purchases made through my link, at no extra cost to you.\n\n📌 BOARD\n"+board+"\n\n🔗 DESTINATION LINK\n"+link+"\n\n🖼️ IMAGE\n1000 × 1500 px Pin image (download it with the button above). Text overlay: "+title.toUpperCase()+"\n\n♿ ALT TEXT\n"+title+". "+C(angle)+" ideas about "+kw+" featuring "+p+", created for "+c.who+".\n\n💬 FIRST COMMENT / CTA\nWant the full guide? Tap the Pin to see "+p+" and my complete "+kw+" checklist. Which tip will you try first? 👇\n\n🏷️ KEYWORDS\n"+kw+", "+kw2+", "+kw3+", "+p.toLowerCase()+"\n\n#️⃣ HASHTAGS\n"+hashtag(kw)+" "+hashtag(kw2)+" "+hashtag(p)+" #PinterestTips #AffiliateMarketing\n\n🎯 GOAL\n"+C(goal)+" · Category: "+c.label;
 el("tsPost").value=post;
 drawPin(title,p,c,angle);
@@ -170,7 +170,7 @@ box.innerHTML="<span>Support</span>"
 "use strict";
 function el(id){return document.getElementById(id)}
 if(!el("tsCanvas"))return;
-var QUERIES={home:["cozy living room interior","home organization shelves","modern bedroom interior"],food:["healthy food dish","easy dinner cooking","colorful meal bowl"],fashion:["fashion outfit style","woman summer dress","capsule wardrobe clothes"],beauty:["skincare beauty portrait","makeup cosmetics flat lay","hair care beauty"],fitness:["home workout exercise","yoga fitness stretching","healthy lifestyle running"],diy:["diy craft workshop","handmade craft tools","woodworking project"],travel:["travel destination landscape","beautiful city travel","mountain lake travel"],parenting:["happy family children playing","mother baby home","kids playing together"],finance:["saving money piggy bank","budget planning calculator","coins money saving"],blog:["laptop blogging workspace","writing desk coffee","online business laptop"],garden:["vegetable garden plants","herb garden growing","garden flowers sunlight"],wedding:["wedding decor flowers","wedding celebration couple","party table decoration"]};
+var QUERIES={home:["cozy sunlit living room sofa cushions","beautiful organized pantry shelves jars","cozy bedroom warm light bedding"],food:["beautiful plated dinner table setting","cozy kitchen cooking steam pan","colorful nourishing bowl overhead"],fashion:["fashion outfit style","woman summer dress","capsule wardrobe clothes"],beauty:["skincare beauty portrait","makeup cosmetics flat lay","hair care beauty"],fitness:["home workout exercise","yoga fitness stretching","healthy lifestyle running"],diy:["diy craft workshop","handmade craft tools","woodworking project"],travel:["dreamy travel destination golden hour","beautiful old town street travel","mountain lake sunrise travel"],parenting:["happy family children playing","mother baby home","kids playing together"],finance:["saving money piggy bank","budget planning calculator","coins money saving"],blog:["laptop blogging workspace","writing desk coffee","online business laptop"],garden:["vegetable garden plants","herb garden growing","garden flowers sunlight"],wedding:["wedding decor flowers","wedding celebration couple","party table decoration"]};
 var TAGS={home:"interior,home",food:"food,cooking",fashion:"fashion,outfit",beauty:"beauty,skincare",fitness:"fitness,workout",diy:"craft,diy",travel:"travel,landscape",parenting:"family,children",finance:"money,saving",blog:"laptop,workspace",garden:"garden,plants",wedding:"wedding,flowers"};
 var ACCENT={red:"#e60023",cream:"#b7791f",dark:"#211922",green:"#0a7a42",purple:"#6d28d9"};
 var used=[];try{used=JSON.parse(localStorage.getItem("pacm_used_images")||"[]")}catch(e){}
