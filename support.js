@@ -102,7 +102,7 @@ function run(){
  guideExample();bonus();galleryUI();
  var c=$('cat');if(c&&!c.dataset.fix){c.dataset.fix='1';c.addEventListener('change',function(){guideExample();chosen=null;setTimeout(loadGallery,300);scheduleRegen('Category changed - old title/post cleared, generating a fresh one...');var r=$('bonusRefresh');if(r)r.click();});}
  var p=$('tsProduct');if(p&&!p.dataset.fix){p.dataset.fix='1';var last=p.value;p.addEventListener('input',function(){if(p.value!==last){last=p.value;scheduleRegen('Product changed - old title/post cleared, generating a fresh one...');}});}
- var dl=$('tsDownload');if(dl&&!dl.dataset.fix){dl.dataset.fix='1';dl.addEventListener('click',function(){setTimeout(function(){status('Download started - '+cur[0]+' ('+cur[1]+'x'+cur[2]+' px). Check your downloads folder.');},1600);});}
+ var dl=$('tsDownload');if(dl&&!dl.dataset.fix){dl.dataset.fix='1';dl.addEventListener('click',function(){[1600,3500,6000].forEach(function(ms){setTimeout(function(){status('Download started - '+cur[0]+' ('+cur[1]+'x'+cur[2]+' px). Check your downloads folder.');},ms);});});}
  var copy=$('tsCopy');if(copy&&!copy.dataset.fix){copy.dataset.fix='1';copy.addEventListener('click',function(e){if(!$('tsPost')||!$('tsPost').value.trim()){e.preventDefault();e.stopImmediatePropagation();status('Generate a fresh post first - the old post was cleared so you cannot copy the wrong one.');}},true);}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
