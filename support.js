@@ -60,6 +60,63 @@ setTimeout(run,700);setTimeout(run,1800);
 var EX={home:['Cozy Small-Space Storage Ideas','storage boxes','Small Apartment Storage Ideas | Cozy Home Organization'],food:['Easy Weeknight Dinners','air fryer','15-Minute Weeknight Dinners | Easy Family Meals'],fashion:['Affordable Summer Outfits','linen dress','Summer Outfit Ideas | Affordable Style Finds'],beauty:['Simple Morning Skincare','vitamin C serum','Morning Skincare Routine | Glowing Skin Tips'],fitness:['Beginner Home Workouts','resistance bands','Beginner Home Workout Plan | No Gym Needed'],diy:['Cozy Weekend Craft Projects','craft storage cart','Weekend DIY Projects | Cozy Craft Room Ideas'],travel:['Dreamy Weekend Getaways','packing cubes','Weekend Getaway Packing List | Travel Tips'],parenting:['Calm Family Routines','kids activity book','Family Routine Ideas | Calm Home Tips'],finance:['Simple Budget Habits','budget planner','Monthly Budget Checklist | Save Money Tips'],blog:['Cozy Creator Workspace','laptop stand','Creator Workspace Setup | Blogging Tips'],garden:['Sunlit Balcony Garden','herb garden kit','Balcony Garden Ideas | Grow Herbs at Home'],wedding:['Elegant Budget Wedding Details','wedding table decor','Budget Wedding Decor Ideas | Elegant Details']};
 function catKey(){var c=$('cat');return c?c.value:'home';}
 function catLabel(){var c=$('cat');return c&&c.options[c.selectedIndex]?c.options[c.selectedIndex].text:'your category';}
+
+/* Category photo gallery + Pinterest size dropdown. */
+void function(){
+function $(id){return document.getElementById(id);}
+var SIZES=[['Standard Pin 1000\u00d71500 (best)',1000,1500],['Square Pin 1000\u00d71000',1000,1000],['Long Pin 1000\u00d72100',1000,2100],['Full-screen / Idea Pin 1080\u00d71920',1080,1920],['Profile photo 600\u00d7600',600,600],['Board cover 1000\u00d71000',1000,1000],['Profile cover 800\u00d7450',800,450]];
+var QUERIES={home:'cozy sunlit living room sofa cushions',food:'beautiful plated dinner table setting',fashion:'elegant summer outfit street style',beauty:'glowing skincare morning light',fitness:'bright home workout morning light',diy:'cozy craft desk handmade project',travel:'dreamy travel destination golden hour',parenting:'warm family home children laughing',finance:'calm desk budget planner coffee',blog:'cozy laptop workspace coffee plant',garden:'sunlit garden flowers watering',wedding:'elegant wedding table flowers candles'};
+var chosen=null,cur=SIZES[0],applying=false;
+function status(m){var s=$('tsStatus');if(s)s.textContent=m;}
+function cover(ctx,img,w,h){var sc=Math.max(w/img.width,h/img.height),dw=img.width*sc,dh=img.height*sc;ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);}
+function wrap(ctx,text,x,y,maxW,lh){var words=text.split(' '),line='',yy=y;words.forEach(function(wd){var t=line?line+' '+wd:wd;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);yy+=lh;line=wd;}else line=t;});if(line)ctx.fillText(line,x,yy);return yy;}
+function drawChosen(){
+ if(!chosen)return;var c=$('tsCanvas');if(!c)return;var img=new Image();img.crossOrigin='anonymous';
+ img.onload=function(){var ctx=c.getContext('2d'),w=c.width,h=c.height;cover(ctx,img,w,h);var g=ctx.createLinearGradient(0,h*0.45,0,h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,0.72)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.fillStyle='#e60023';ctx.fillRect(0,h-14,w,14);ctx.fillStyle='#fff';ctx.textAlign='left';var fs=Math.max(34,Math.round(w*0.062));ctx.font='900 '+fs+'px Arial,sans-serif';var title=($('tsTitle')&&$('tsTitle').value.trim())||($('tsProduct')&&$('tsProduct').value.trim())||'Pinterest Affiliate Cash Machine';wrap(ctx,title,Math.round(w*0.07),h-Math.round(h*0.16),w*0.86,fs*1.12);status('\u2705 Chosen category photo applied at '+w+'\u00d7'+h+' \u2014 download will be this exact size.');};
+ img.onerror=function(){status('\u26a0\ufe0f That photo could not load \u2014 pick another thumbnail or tap New image.');};
+ img.src=chosen;
+}
+function applySize(s){
+ cur=s;var c=$('tsCanvas');if(!c)return;
+ if(chosen){c.width=s[1];c.height=s[2];drawChosen();}
+ else{var t=document.createElement('canvas');t.width=c.width;t.height=c.height;t.getContext('2d').drawImage(c,0,0);c.width=s[1];c.height=s[2];var ctx=c.getContext('2d');ctx.fillStyle='#211922';ctx.fillRect(0,0,s[1],s[2]);cover(ctx,t,s[1],s[2]);}
+ var b=$('sizeBtn');if(b)b.textContent='\u{1F4D0} Size: '+s[0]+' \u25be';
+ status('\u2705 Image size set to '+s[0]+' \u2014 download will be exactly '+s[1]+'\u00d7'+s[2]+' px.');
+}
+function loadGallery(){
+ var box=$('photoGallery');if(!box)return;var cat=$('cat')?$('cat').value:'home';var q=QUERIES[cat]||QUERIES.home;
+ box.innerHTML='<div style="font-size:13px;color:#555">Loading '+q+' photos\u2026</div>';
+ fetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&page_size=20&license_type=all&filter_dead=false')
+ .then(function(r){return r.json();}).then(function(j){
+  var res=(j.results||[]).filter(function(x){return x.url;});
+  if(!res.length){box.innerHTML='<div style="font-size:13px">No gallery photos right now \u2014 tap New image instead.</div>';return;}
+  box.innerHTML='';
+  res.forEach(function(x){var im=document.createElement('img');im.src=x.thumbnail||x.url;im.alt=x.title||'Category photo';im.loading='lazy';im.title='Use this photo';im.style.cssText='width:84px;height:112px;object-fit:cover;border-radius:10px;cursor:pointer;border:3px solid transparent';im.addEventListener('click',function(){chosen=x.url;box.querySelectorAll('img').forEach(function(o){o.style.borderColor='transparent';});im.style.borderColor='#e60023';drawChosen();});box.appendChild(im);});
+ }).catch(function(){box.innerHTML='<div style="font-size:13px">Gallery could not load \u2014 tap New image instead.</div>';});
+}
+function init(){
+ document.querySelectorAll('.support,#support-bar').forEach(function(el){if(el.id!=='songlapSupport')el.style.display='none';});
+ var c=$('tsCanvas');if(!c||$('sizeBtn'))return;
+ var wrapDiv=document.createElement('div');wrapDiv.style.cssText='margin:12px 0;text-align:left';
+ wrapDiv.innerHTML='<div style="position:relative;display:inline-block"><button type="button" id="sizeBtn" aria-haspopup="listbox" aria-expanded="false" style="background:#211922;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer">\u{1F4D0} Size: Standard Pin 1000\u00d71500 (best) \u25be</button><div id="sizeList" role="listbox" style="display:none;position:absolute;left:0;top:48px;z-index:50;background:#fff;border:1px solid #ddd;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.22);padding:8px;min-width:300px"></div></div>'
+ +'<label style="display:inline-flex;align-items:center;gap:7px;margin-left:12px;font-size:14px;font-weight:700"><input type="checkbox" id="keepPhoto" checked> Keep my chosen photo when style changes</label>'
+ +'<div style="margin-top:14px"><b>\u{1F5BC}\ufe0f Choose a category photo</b> <span style="font-size:13px;color:#555">(changes with your category \u00b7 tap a thumbnail to use it \u00b7 New image cycles to a different photo)</span><div id="photoGallery" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div></div>';
+ c.parentNode.insertBefore(wrapDiv,c.nextSibling);
+ var list=$('sizeList'),btn=$('sizeBtn');
+ SIZES.forEach(function(s){var o=document.createElement('button');o.type='button';o.setAttribute('role','option');o.textContent=s[0];o.style.cssText='display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:9px;padding:10px 12px;font-weight:700;cursor:pointer';o.addEventListener('mouseenter',function(){o.style.background='#ffeef2';});o.addEventListener('mouseleave',function(){o.style.background='#fff';});o.addEventListener('click',function(){list.style.display='none';btn.setAttribute('aria-expanded','false');applySize(s);});list.appendChild(o);});
+ btn.addEventListener('click',function(){var open=list.style.display!=='none';list.style.display=open?'none':'block';btn.setAttribute('aria-expanded',String(!open));});
+ document.addEventListener('click',function(e){if(!wrapDiv.contains(e.target))list.style.display='none';});
+ loadGallery();
+ var cat=$('cat');if(cat)cat.addEventListener('change',function(){chosen=null;setTimeout(loadGallery,300);});
+ var theme=$('tsTheme');if(theme)theme.addEventListener('change',function(){setTimeout(function(){if(chosen&&$('keepPhoto')&&$('keepPhoto').checked)drawChosen();else if(cur[1]!==1000||cur[2]!==1500)applySize(cur);},500);});
+ var dl=$('tsDownload');if(dl)dl.addEventListener('click',function(){setTimeout(function(){status('\u2705 Download started \u2014 '+cur[0]+' ('+cur[1]+'\u00d7'+cur[2]+' px). Check your downloads folder.');},1600);});
+ var st=$('tsStatus');
+ if(st)new MutationObserver(function(){if(applying)return;if(/Copyright-free image|New image ready/i.test(st.textContent)&&(cur[1]!==1000||cur[2]!==1500)&&!chosen){applying=true;setTimeout(function(){applySize(cur);applying=false;},150);}}).observe(st,{childList:true,characterData:true,subtree:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+setTimeout(init,1000);setTimeout(init,2400);
+setInterval(function(){document.querySelectorAll('.support,#support-bar').forEach(function(el){if(el.id!=='songlapSupport'&&el.style.display!=='none')el.style.display='none';});},1500);
+}();
 function product(){var p=$('tsProduct');return p&&p.value.trim()?p.value.trim():(EX[catKey()]?EX[catKey()][1]:'your product');}
 function guideExample(){
  var gb=$('guideBody');if(!gb)return;
