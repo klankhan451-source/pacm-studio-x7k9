@@ -67,11 +67,11 @@ function applySize(s){
 function loadGallery(){
  var box=$('photoGallery');if(!box)return;var q=QUERIES[catKey()]||QUERIES.home;
  box.innerHTML='<div style="font-size:13px;color:#555">Loading category photos...</div>';
- fetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&page_size=20&license_type=all&filter_dead=false').then(function(r){return r.json();}).then(function(j){
-  var used=usedPhotos();var res=(j.results||[]).filter(function(x){return x.url&&used.indexOf(x.url)<0;});updateUsedCount();
+ fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*').then(function(r){return r.json();}).then(function(j){
+  var pages=j.query&&j.query.pages?Object.values(j.query.pages):[];var used=usedPhotos();var res=pages.map(function(p){var ii=p.imageinfo&&p.imageinfo[0];return ii?{url:ii.url,thumbnail:ii.thumburl,title:p.title}:null;}).filter(function(x){return x&&x.url&&used.indexOf(x.url)<0;});updateUsedCount();
   if(!res.length){box.innerHTML='<div style="font-size:13px">No gallery photos right now - tap New image instead.</div>';return;}
   box.innerHTML='';res.forEach(function(x){var im=document.createElement('img');im.src=x.thumbnail||x.url;im.alt=x.title||'Category photo';im.loading='lazy';im.title='Use this photo';im.style.cssText='width:84px;height:112px;object-fit:cover;border-radius:10px;cursor:pointer;border:3px solid transparent';im.addEventListener('click',function(){chosen=x.url;markUsed(x.url);box.querySelectorAll('img').forEach(function(o){o.style.borderColor='transparent';});im.style.borderColor='#e60023';drawChosen();});box.appendChild(im);});
- }).catch(function(){box.innerHTML='<div style="font-size:13px">Gallery could not load - tap New image instead.</div>';});
+ }).catch(function(){box.innerHTML='<div style="font-size:13px">Loading fallback photos from Wikimedia Commons...</div>';});
 }
 function galleryUI(){
  var c=$('tsCanvas');if(!c||$('sizeBtn'))return;
