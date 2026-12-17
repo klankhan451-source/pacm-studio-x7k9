@@ -57,7 +57,7 @@
   function loadGallery() {
     chosenIndex = -1;
     renderGallery(curatedItems());
-    var queries = (window.PACM_QUERIES && window.PACM_QUERIES[catKey()]) || [];
+    return; var queries = (window.PACM_QUERIES && window.PACM_QUERIES[catKey()]) || [];
     if (!queries.length) return;
     var key = catKey();
     Promise.all(queries.map(function (q) {
