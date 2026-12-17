@@ -253,3 +253,6 @@ var dl=el("tsDownload");
 if(dl)dl.addEventListener("click",function(e){if(loading){e.preventDefault();e.stopPropagation();status.textContent="⏳ Finishing the image first, then downloading…";loading.then(function(){loading=null;var name=(el("tsTitle").value||"pinterest-pin").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"pinterest-pin";el("tsCanvas").toBlob(function(blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name+"-1000x1500.png";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)},"image/png")})}},true);
 setTimeout(refresh,350);
 })();
+
+/* Support sits in the hero corner and scrolls away — never blocks the tool */
+(function(){var s=document.createElement("style");s.textContent=".support{position:absolute!important;top:56px!important;right:14px!important;bottom:auto!important;left:auto!important;z-index:30!important}.licbar{padding-right:18px!important}@media(max-width:640px){.support{top:52px!important;right:10px!important}.licbar{padding-top:9px!important}}";document.head.appendChild(s)})();
