@@ -1,2 +1,23 @@
-# ptt-studio-x7k9
-Pinterest Traffic Tool Pro — 90-day Pin, Reel and Idea plan with daily tasks and copy-ready prompts. By Songlap Deals.
+# Pinterest Affiliate Cash Machine
+
+**Live app:** https://klankhan451-source.github.io/pacm-studio-x7k9/
+
+A 90-day Pinterest affiliate traffic planner by **Songlap Deals**. Pick a category, add your niche and affiliate offer, then follow one focused day at a time.
+
+## Features
+- 12 categories: home, food, fashion, beauty, fitness, DIY, travel, parenting, finance, blogging, gardening, weddings
+- 90-day plan in 3 phases (Foundation, Momentum, Scale) with progress tracking
+- 5 daily tasks per day (450 total), saved on your device
+- Daily Pin, Reel and Idea Pin content packs with titles, SEO descriptions and affiliate disclosure reminders
+- 6 copy-ready AI prompts per day (titles, image, Reel script, Idea Pin, affiliate angles, 7-day batch)
+- Full 90-day calendar with Pin / Reel / Idea filter
+- Keyword, board-name and angle bank (tap to copy)
+- Weekly analytics check: outbound click rate, save rate, earnings per 1,000 impressions
+- Copy today's plan, download the 90-day CSV, or print
+- License gate: codes use the format `PACM-XXXXXX` and register to the buyer's name on their device
+
+## Support
+- Email: mdovkhan01@gmail.com
+- Telegram: https://t.me/+ZN7rZTqNhyA0ODk1
+
+> Always disclose affiliate links clearly and follow Pinterest and your affiliate program rules. This tool plans content; it does not guarantee income.
