@@ -194,7 +194,7 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var todayISO=new Date().toISOString().slice(0,10);
 var setup=Object.assign({cat:"home",topic:"",offer:"",link:"",goal:"affiliate sales",pins:"3",start:todayISO,day:1},load("pacm_setup",{}));
 var tasksDone=load("pacm_tasks",{});
-function cap(s){return s.replace(/\b\w/g,function(c){return c.toUpperCase()})}
+function cap(s){var minor={a:1,an:1,the:1,and:1,or:1,but:1,for:1,of:1,to:1,in:1,on:1,with:1,at:1,by:1,from:1,into:1,over:1,per:1,via:1};var acro={diy:'DIY',seo:'SEO',ai:'AI'};return String(s||'').toLowerCase().split(/\s+/).map(function(w,i){var m=w.match(/^([^a-z0-9]*)([a-z0-9][a-z0-9'\u2019-]*)([^a-z0-9]*)$/);if(!m)return w;var core=m[2];if(acro[core])core=acro[core];else if(i>0&&minor[core])core=core;else core=core.charAt(0).toUpperCase()+core.slice(1);return m[1]+core+m[3]}).join(' ').replace(/\b(\w+)(\s+\1\b)+/gi,'$1')}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function phaseOf(d){return d<=30?"Phase 1 · Foundation":d<=60?"Phase 2 · Momentum":"Phase 3 · Scale"}
 function dateOf(d){var t=new Date((setup.start||todayISO)+"T12:00:00");t.setDate(t.getDate()+d-1);return t.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"})}
