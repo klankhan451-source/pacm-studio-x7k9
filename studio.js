@@ -237,8 +237,8 @@ status.textContent="🖼️ Loading a copyright-free "+catLabel()+" image… (Op
 var chain;
 if(prod&&prod.length>2){chain=openverse(prod).catch(function(){return openverse(q)}).catch(function(){return wikimedia(prod)}).catch(function(){return wikimedia(q)})}
 else{chain=openverse(q).catch(function(){return wikimedia(q)})}
-loading=chain.catch(function(){status.textContent="🖼️ Openverse/Wikimedia unavailable — trying LoremFlickr…";return loremflickr()})
-.catch(function(){status.textContent="🖼️ Trying Lorem Picsum…";return picsum()})
+loading=chain.catch(function(){status.textContent="🖼️ Openverse/Wikimedia unavailable — trying LoremFlickr…";return tryList(cur)})
+.catch(function(){status.textContent="🖼️ Trying Lorem Picsum…";used=used.filter(function(k){return cur.every(function(c){return imgKey(c)!==k})});saveUsed();return tryList(cur)})
 .then(function(r){if(my!==seq)return;lastImg=r.img;lastCand=r.cand;drawPhoto();updateCredit();
 status.textContent="✅ Copyright-free image: "+r.cand.source+" · "+r.cand.license+" · "+r.cand.credit+". No-repeat on — "+used.length+" image(s) used so far, this one will not repeat.";})
 .catch(function(){if(my!==seq)return;lastImg=null;lastCand=null;
