@@ -162,3 +162,94 @@ box.innerHTML="<span>Support</span>"
 +"<a href='mailto:mdovkhan01@gmail.com' title='Email support: mdovkhan01@gmail.com' aria-label='Email support'>"+gm+"</a>";
 }
 })();
+
+/* Copyright-free category images: no-repeat + automatic free API fallback chain
+   1 Openverse (CC0 / public domain) -> 2 Wikimedia Commons (CC0 / PD / CC BY)
+   -> 3 LoremFlickr (category tags) -> 4 Lorem Picsum (unique seed) -> 5 gradient design */
+(function(){
+"use strict";
+function el(id){return document.getElementById(id)}
+if(!el("tsCanvas"))return;
+var QUERIES={home:["cozy living room interior","home organization shelves","modern bedroom interior"],food:["healthy food dish","easy dinner cooking","colorful meal bowl"],fashion:["fashion outfit style","woman summer dress","capsule wardrobe clothes"],beauty:["skincare beauty portrait","makeup cosmetics flat lay","hair care beauty"],fitness:["home workout exercise","yoga fitness stretching","healthy lifestyle running"],diy:["diy craft workshop","handmade craft tools","woodworking project"],travel:["travel destination landscape","beautiful city travel","mountain lake travel"],parenting:["happy family children playing","mother baby home","kids playing together"],finance:["saving money piggy bank","budget planning calculator","coins money saving"],blog:["laptop blogging workspace","writing desk coffee","online business laptop"],garden:["vegetable garden plants","herb garden growing","garden flowers sunlight"],wedding:["wedding decor flowers","wedding celebration couple","party table decoration"]};
+var TAGS={home:"interior,home",food:"food,cooking",fashion:"fashion,outfit",beauty:"beauty,skincare",fitness:"fitness,workout",diy:"craft,diy",travel:"travel,landscape",parenting:"family,children",finance:"money,saving",blog:"laptop,workspace",garden:"garden,plants",wedding:"wedding,flowers"};
+var ACCENT={red:"#e60023",cream:"#b7791f",dark:"#211922",green:"#0a7a42",purple:"#6d28d9"};
+var used=[];try{used=JSON.parse(localStorage.getItem("pacm_used_images")||"[]")}catch(e){}
+var counter=+(localStorage.getItem("pacm_img_counter")||0);
+var loading=null,lastImg=null,lastCand=null,seq=0;
+var status=document.createElement("p");status.className="sub";status.id="tsImgStatus";status.style.marginTop="-6px";
+var mainStatus=el("tsStatus");if(mainStatus&&mainStatus.parentNode)mainStatus.parentNode.insertBefore(status,mainStatus.nextSibling);
+var newBtn=document.createElement("button");newBtn.className="btn ghost";newBtn.type="button";newBtn.id="tsNewImg";newBtn.textContent="🔄 New image (no repeat)";
+var genBtn=el("tsGen");if(genBtn&&genBtn.parentNode)genBtn.parentNode.insertBefore(newBtn,genBtn.nextSibling);
+function saveUsed(){try{localStorage.setItem("pacm_used_images",JSON.stringify(used.slice(-500)));localStorage.setItem("pacm_img_counter",String(counter))}catch(e){}}
+function catKey(){return (typeof setup!=="undefined"&&setup.cat)||"home"}
+function catLabel(){var c=(window.CATS&&CATS[catKey()])||{};return (c.label||"Pinterest").replace(/^[^A-Za-z]+/,"")}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fetchJSON(url){return new Promise(function(res,rej){var done=false;var to=setTimeout(function(){if(!done){done=true;rej(new Error("timeout"))}},7000);fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){if(!done){done=true;clearTimeout(to);res(j)}}).catch(function(e){if(!done){done=true;clearTimeout(to);rej(e)}})})}
+function loadImg(url){return new Promise(function(res,rej){var img=new Image();img.crossOrigin="anonymous";var done=false;var to=setTimeout(function(){if(!done){done=true;rej(new Error("img timeout"))}},9000);img.onload=function(){if(!done){done=true;clearTimeout(to);if(img.naturalWidth>=400)res(img);else rej(new Error("too small"))}};img.onerror=function(){if(!done){done=true;clearTimeout(to);rej(new Error("img error"))}};img.src=url})}
+function tryList(list){list=shuffle(list.filter(function(c){return c.url&&used.indexOf(c.url)===-1}));var i=0;function next(){if(i>=list.length)return Promise.reject(new Error("none"));var c=list[i++];return loadImg(c.url).then(function(img){used.push(c.url);saveUsed();return{img:img,cand:c}}).catch(next)}return next()}
+function openverse(q){return fetchJSON("https://api.openverse.org/v1/images/?q="+encodeURIComponent(q)+"&license=cc0,pdm&page_size=20&filter_dead=false").then(function(j){return tryList((j.results||[]).map(function(r){return{url:r.url,source:"Openverse",license:(r.license||"cc0").toUpperCase(),credit:(r.creator||"Unknown creator")+" via Openverse",page:r.foreign_landing_url||""}}))})}
+function wikimedia(q){var u="https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch="+encodeURIComponent(q+" filetype:bitmap")+"&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=1000";return fetchJSON(u).then(function(j){var pages=(j.query&&j.query.pages)||{};var list=Object.keys(pages).map(function(k){var p=pages[k],ii=(p.imageinfo||[])[0]||{},md=ii.extmetadata||{};var lic=(md.LicenseShortName&&md.LicenseShortName.value)||"";var artist=((md.Artist&&md.Artist.value)||"").replace(/<[^>]*>/g,"").trim();return{url:ii.thumburl||ii.url,source:"Wikimedia Commons",license:lic,credit:(artist||"Wikimedia Commons")+" via Wikimedia Commons",page:ii.descriptionurl||""}}).filter(function(c){return /^(CC0|Public domain|CC BY(?!-SA))/i.test(c.license)});return tryList(list)})}
+function loremflickr(){var tags=TAGS[catKey()]||"pinterest";var url="https://loremflickr.com/1000/1500/"+tags+"?random="+(Date.now()+counter);return tryList([{url:url,source:"LoremFlickr",license:"CC Flickr",credit:"LoremFlickr (Creative Commons Flickr photo)",page:"https://loremflickr.com"}])}
+function picsum(){var url="https://picsum.photos/seed/pacm-"+catKey()+"-"+counter+"-"+Date.now()+"/1000/1500";return tryList([{url:url,source:"Lorem Picsum",license:"Unsplash License",credit:"Lorem Picsum / Unsplash",page:"https://picsum.photos"}])}
+function wrap(ctx,text,maxW){var words=String(text).split(" "),lines=[],line="";words.forEach(function(w){var t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t});if(line)lines.push(line);return lines}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function drawPhoto(){
+if(!lastImg)return;var cv=el("tsCanvas"),ctx=cv.getContext("2d");
+var title=el("tsTitle").value.trim()||"Pinterest Ideas",prod=el("tsProduct").value.trim();
+var accent=ACCENT[el("tsTheme").value]||ACCENT.red;
+var scale=Math.max(1000/lastImg.naturalWidth,1500/lastImg.naturalHeight);
+var w=lastImg.naturalWidth*scale,h=lastImg.naturalHeight*scale;
+ctx.drawImage(lastImg,(1000-w)/2,(1500-h)/2,w,h);
+var g=ctx.createLinearGradient(0,0,0,1500);g.addColorStop(0,"rgba(0,0,0,.62)");g.addColorStop(.45,"rgba(0,0,0,.28)");g.addColorStop(1,"rgba(0,0,0,.78)");ctx.fillStyle=g;ctx.fillRect(0,0,1000,1500);
+ctx.textAlign="center";ctx.shadowColor="rgba(0,0,0,.55)";ctx.shadowBlur=14;
+var label=catLabel().toUpperCase();ctx.font="800 33px Arial, sans-serif";
+var lw=Math.min(860,ctx.measureText(label).width+90);
+ctx.fillStyle=accent;rr(ctx,500-lw/2,78,lw,72,36);ctx.fill();
+ctx.fillStyle="#ffffff";ctx.fillText(label,500,126);
+var size=94,lines=[];while(size>44){ctx.font="900 "+size+"px Arial, sans-serif";lines=wrap(ctx,title,830);if(lines.length<=6&&lines.length*size*1.12<620)break;size-=6}
+ctx.fillStyle="#ffffff";var y=292;lines.forEach(function(l){ctx.fillText(l,500,y);y+=size*1.12});
+y+=22;ctx.shadowBlur=0;ctx.fillStyle="#ffffff";ctx.fillRect(430,y,140,8);y+=72;ctx.shadowBlur=12;
+if(prod){ctx.font="700 41px Arial, sans-serif";ctx.fillStyle="#ffe9ee";wrap(ctx,"Featuring: "+prod,820).slice(0,2).forEach(function(l){ctx.fillText(l,500,y);y+=52});y+=26}
+ctx.font="700 39px Arial, sans-serif";ctx.fillStyle="#ffffff";ctx.textAlign="left";
+["✓ Beginner friendly steps","✓ Honest, save-worthy tips","✓ Save this Pin for later"].forEach(function(b){ctx.fillText(b,190,y);y+=60});
+ctx.textAlign="center";ctx.shadowBlur=0;
+ctx.fillStyle="#ffffff";rr(ctx,190,1236,620,104,52);ctx.fill();
+ctx.fillStyle=accent;ctx.font="900 44px Arial, sans-serif";ctx.fillText("TAP TO LEARN MORE →",500,1304);
+ctx.fillStyle="#ffffff";ctx.font="700 29px Arial, sans-serif";
+ctx.fillText("Pinterest Affiliate Cash Machine · Songlap Deals",500,1402);
+ctx.font="600 24px Arial, sans-serif";ctx.fillStyle="#ffd9e0";
+var credit=lastCand?("Photo: "+lastCand.credit+" · "+lastCand.license):"";
+if(credit.length>78)credit=credit.slice(0,77)+"…";
+ctx.fillText(credit,500,1442);
+ctx.fillText("#ad · Affiliate link — I may earn a commission",500,1476);
+}
+function updateCredit(){
+var post=el("tsPost");if(!post||!lastCand)return;
+var line="1000 × 1500 px Pin image with copyright-free photo (download it with the button above). Photo credit: "+lastCand.credit+" · License: "+lastCand.license+(lastCand.page?" · "+lastCand.page:"")+" · Text overlay: "+el("tsTitle").value.toUpperCase();
+if(/🖼️ IMAGE\n[^\n]*/.test(post.value))post.value=post.value.replace(/🖼️ IMAGE\n[^\n]*/,"🖼️ IMAGE\n"+line);
+else post.value+="\n\n🖼️ IMAGE CREDIT\n"+line;
+}
+function refresh(){
+var my=++seq;counter++;saveUsed();
+var qs=QUERIES[catKey()]||QUERIES.home;var q=qs[counter%qs.length];
+var prod=el("tsProduct").value.trim();
+status.textContent="🖼️ Loading a copyright-free "+catLabel()+" image… (Openverse CC0 first, automatic fallback if it fails)";
+var chain;
+if(prod&&prod.length>2){chain=openverse(prod).catch(function(){return openverse(q)}).catch(function(){return wikimedia(prod)}).catch(function(){return wikimedia(q)})}
+else{chain=openverse(q).catch(function(){return wikimedia(q)})}
+loading=chain.catch(function(){status.textContent="🖼️ Openverse/Wikimedia unavailable — trying LoremFlickr…";return loremflickr()})
+.catch(function(){status.textContent="🖼️ Trying Lorem Picsum…";return picsum()})
+.then(function(r){if(my!==seq)return;lastImg=r.img;lastCand=r.cand;drawPhoto();updateCredit();
+status.textContent="✅ Copyright-free image: "+r.cand.source+" · "+r.cand.license+" · "+r.cand.credit+". No-repeat on — "+used.length+" image(s) used so far, this one will not repeat.";})
+.catch(function(){if(my!==seq)return;lastImg=null;lastCand=null;
+status.textContent="🖼️ All image APIs failed right now — keeping the original gradient Pin design (still 1000 × 1500 and downloadable).";});
+return loading;
+}
+newBtn.onclick=function(){refresh()};
+if(genBtn)genBtn.addEventListener("click",function(){setTimeout(refresh,60)});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".ts-title"))setTimeout(refresh,80)});
+var theme=el("tsTheme");if(theme)theme.addEventListener("change",function(){setTimeout(function(){if(lastImg)drawPhoto()},60)});
+var dl=el("tsDownload");
+if(dl)dl.addEventListener("click",function(e){if(loading){e.preventDefault();e.stopPropagation();status.textContent="⏳ Finishing the image first, then downloading…";loading.then(function(){loading=null;var name=(el("tsTitle").value||"pinterest-pin").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"pinterest-pin";el("tsCanvas").toBlob(function(blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name+"-1000x1500.png";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)},"image/png")})}},true);
+setTimeout(refresh,350);
+})();
