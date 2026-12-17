@@ -21,3 +21,11 @@ A 90-day Pinterest affiliate traffic planner by **Songlap Deals**. Pick a catego
 - Telegram: https://t.me/+ZN7rZTqNhyA0ODk1
 
 > Always disclose affiliate links clearly and follow Pinterest and your affiliate program rules. This tool plans content; it does not guarantee income.
+
+## Title Studio upgrade
+- 15 title suggestions by category + product/topic — click a title to fill the title box
+- Generate a full Pinterest post (title, SEO description, board, link, alt text, hashtags, #ad disclosure) and copy it in one click
+- Downloadable Pin image at exactly 1000 x 1500 PNG, 5 styles
+- Copyright-free category photos, varied per category with no repeats (used images are remembered on the device)
+- Automatic free image API fallback chain: Openverse (CC0/public domain) -> Wikimedia Commons (CC0/PD/CC BY) -> LoremFlickr -> Lorem Picsum -> gradient design; photo credit and license are shown in the post and on the image
+- Small Support pill with Telegram and Gmail icons in the hero corner — scrolls away so it never blocks the tool
