@@ -256,3 +256,75 @@ setTimeout(refresh,350);
 
 /* Support sits in the hero corner and scrolls away — never blocks the tool */
 (function(){var s=document.createElement("style");s.textContent=".support{position:absolute!important;top:56px!important;right:14px!important;bottom:auto!important;left:auto!important;z-index:30!important}.licbar{padding-right:18px!important}@media(max-width:640px){.support{top:52px!important;right:10px!important}.licbar{padding-top:9px!important}}";document.head.appendChild(s)})();
+
+/* Step-by-step guide — simple English */
+(function(){
+"use strict";
+var css=".gd-head{background:linear-gradient(135deg,#e60023,#8f0016 55%,#6d28d9);color:#fff;border-radius:18px;padding:24px;text-align:center;margin-bottom:18px}"
++".gd-head h2{margin:0 0 8px;font-size:28px}.gd-head p{margin:0;opacity:.95;line-height:1.6}"
++".gd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}"
++".gd-part{border:1.5px solid #f0d9de;border-radius:18px;padding:20px;background:linear-gradient(180deg,#fff,#fff8f3)}"
++".gd-part h3{margin:0 0 4px;font-size:21px}.gd-part .gd-sub{color:#6b5a61;margin:0 0 14px;line-height:1.5;font-size:14px}"
++".gd-steps{list-style:none;margin:0;padding:0;counter-reset:gd}"
++".gd-steps li{counter-increment:gd;position:relative;padding:10px 0 10px 52px;line-height:1.55;border-bottom:1px dashed #f0d9de}"
++".gd-steps li:last-child{border-bottom:0}"
++".gd-steps li:before{content:counter(gd);position:absolute;left:0;top:8px;width:36px;height:36px;border-radius:50%;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px}"
++".gd-red li:before{background:#e60023}.gd-purple li:before{background:#6d28d9}.gd-green li:before{background:#0a7a42}"
++".gd-steps b{display:block}.gd-steps span{color:#46363d;font-size:14px}"
++".gd-tip{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}"
++".gd-do{background:#e7f6ee;border:1px solid #9fd8b8;border-radius:16px;padding:16px;line-height:1.7}"
++".gd-dont{background:#ffe9ee;border:1px solid #ffb3c1;border-radius:16px;padding:16px;line-height:1.7}"
++".gd-day{background:#fff3e6;border:1px solid #f0d3ac;border-radius:16px;padding:16px;line-height:1.7}"
++".gd-tip h4{margin:0 0 8px}.gd-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}"
++".gd-btns a{text-decoration:none}";
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+function steps(list){return "<ol class='gd-steps'>"+list.map(function(s){return "<li><b>"+s[0]+"</b><span>"+s[1]+"</span></li>"}).join("")+"</ol>"}
+var sec=document.createElement("section");sec.className="card";sec.id="guide";
+sec.innerHTML="<div class='gd-head'><div style='font-size:42px'>📖</div><h2>Step-by-Step Guide</h2>"
++"<p>Make an image. Make a post. Publish on Pinterest.<br>Easy steps. Simple English. You can do it in 10 minutes. 💪</p></div>"
++"<div class='gd-grid'>"
++"<div class='gd-part'><h3>🖼️ Part 1 · Make Your Pin Image</h3><p class='gd-sub'>Use the Title Studio above this guide.</p>"
++steps([
+["Choose your category","At the top of this tool, pick one category. Example: Travel, Food, or Home Decor."],
+["Type your product","In Title Studio, type your product name. Example: packing cubes."],
+["Click Suggest titles","You will see 15 title ideas. Pick the title you like most."],
+["Click one title","The title will go into the title box. Your image and post will start."],
+["Wait for the photo","Wait a few seconds. A free photo will come. No photo? The tool will try again by itself."],
+["Change the photo if you want","Click New image for a new photo. Photos do not repeat."],
+["Pick a style","Choose a color style you like. Red is good for most Pins."],
+["Download the image","Click Download Pin PNG. The size is 1000 x 1500. This is the best size for Pinterest."]]).replace("gd-steps","gd-steps gd-red")
++"</div>"
++"<div class='gd-part'><h3>✍️ Part 2 · Make Your Post</h3><p class='gd-sub'>The tool writes the post for you.</p>"
++steps([
+["Click Generate","Click Generate full post + Pin image. Read your post."],
+["Check your link","Your affiliate link must be in the post. Add your link at the top of this tool first."],
+["Keep the #ad line","Always keep #ad. It tells people: this is an affiliate link. This is honest and safe."],
+["Change words if you want","You can change any word. Use your own voice. Short and clear is best."],
+["Copy the post","Click Copy full post. Now your post is ready to paste."],
+["Save the photo credit","The post has the photo credit and license. Keep it. It shows the photo is free to use."]]).replace("gd-steps","gd-steps gd-purple")
++"</div>"
++"<div class='gd-part'><h3>📌 Part 3 · Publish on Pinterest</h3><p class='gd-sub'>Now put your Pin on Pinterest.</p>"
++steps([
+["Open Pinterest","Go to pinterest.com and log in to your account."],
+["Click Create","Click Create, then click Create Pin."],
+["Upload your image","Upload the PNG image you downloaded from this tool."],
+["Paste the title","Copy the title from your post. Paste it in the title box."],
+["Paste the description","Copy the description from your post. Paste it in the description box."],
+["Add your link","Paste your affiliate link in the link box. Test the link. It must open the right page."],
+["Choose a board","Pick a board with a clear name. Example: Budget Travel Tips."],
+["Click Publish","Check everything one time. Then click Publish. 🎉"],
+["Help your Pin","Save your own Pin. Reply to comments. Be kind and helpful."]]).replace("gd-steps","gd-steps gd-green")
++"</div></div>"
++"<div class='gd-tip'>"
++"<div class='gd-do'><h4>✅ Do this</h4>• Post 1 to 3 Pins every day.<br>• Use a new, fresh image every time.<br>• Write clear titles with keywords.<br>• Check your clicks every week.<br>• Make more Pins like your best Pin.</div>"
++"<div class='gd-dont'><h4>🚫 Do not do this</h4>• Do not post the same image again and again.<br>• Do not promise money or fast results.<br>• Do not hide your affiliate link.<br>• Do not copy other people and their photos.<br>• Do not spam many links in one day.</div>"
++"<div class='gd-day'><h4>⏰ Easy daily plan · 15 minutes</h4>1. Make 1 image and 1 post here. (5 min)<br>2. Publish it on Pinterest. (3 min)<br>3. Save 5 good Pins from other people. (4 min)<br>4. Reply to comments. (3 min)<br><b>Small steps every day = big results.</b> 🌱</div>"
++"</div>"
++"<div class='gd-btns'><a class='btn' href='https://www.pinterest.com/pin-creation-tool/' target='_blank' rel='noopener'>📌 Open Pinterest Create Pin</a>"
++"<a class='btn ghost' href='#titleStudio'>✨ Back to Title Studio</a></div>";
+var studio=document.getElementById("titleStudio");
+if(studio&&studio.parentNode){studio.parentNode.insertBefore(sec,studio.nextSibling)}
+else{var w=document.querySelector(".wrap");if(w)w.appendChild(sec)}
+var sub=studio?studio.querySelector(".sub"):null;
+if(sub){var a=document.createElement("a");a.href="#guide";a.textContent=" 📖 New here? Read the step-by-step guide below.";a.style.fontWeight="800";sub.appendChild(a)}
+})();
