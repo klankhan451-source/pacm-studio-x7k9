@@ -73,7 +73,7 @@
         var lic = md.LicenseShortName ? md.LicenseShortName.value : '';
         return ii ? { url: ii.url, thumbnail: ii.thumburl, title: p.title, license: lic } : null;
       }).filter(function (x) {
-        return x && x.url && /^(CC0|Public domain|CC BY(?!-SA))/i.test(x.license || '') && window.PACM_SAFE && window.PACM_SAFE(key, x.title);
+        return x && x.url && /^(CC0|Public domain|CC BY(?!-SA))/i.test(x.license || '') && window.PACM_SAFE && window.PACM_SAFE(key, x.title) && !/swimwear|bikini|lingerie|underwear|nude|naked|sexy|modeling|model|showing off|two piece|topless|cleavage|sporting/i.test(x.title);
       });
       var seen = {};
       var merged = curatedItems().concat(extras).filter(function (x) {
@@ -212,7 +212,7 @@
     guideExample();
     loadGallery();
     setTimeout(renderBonus, 1400);
-    setTimeout(renderBonus, 2600); setTimeout(function () { var s = $('tsSuggest'); if (s) s.click(); }, 350); setTimeout(function () { var first = null; document.querySelectorAll('button').forEach(function (b) { if (!first && b.textContent.indexOf('LISTICLE') >= 0) first = b; }); if (first) first.click(); }, 900);
+    setTimeout(renderBonus, 2600); setTimeout(function () { var s = $('tsSuggest'); if (s) s.click(); }, 1200); setTimeout(function () { var first = null; document.querySelectorAll('button').forEach(function (b) { if (!first && b.textContent.indexOf('LISTICLE') >= 0) first = b; }); if (first) first.click(); }, 2200);
   }
   function init() { var pp = $('tsProduct'); if (pp) { var known = Object.keys(EX).map(function (k) { return EX[k][1]; }).concat(['wedding planner']); if (known.indexOf(pp.value.trim()) >= 0 && pp.value.trim() !== EX[catKey()][1]) pp.value = EX[catKey()][1]; }
     build();
