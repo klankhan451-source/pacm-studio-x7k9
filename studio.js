@@ -328,3 +328,46 @@ else{var w=document.querySelector(".wrap");if(w)w.appendChild(sec)}
 var sub=studio?studio.querySelector(".sub"):null;
 if(sub){var a=document.createElement("a");a.href="#guide";a.textContent=" 📖 New here? Read the step-by-step guide below.";a.style.fontWeight="800";sub.appendChild(a)}
 })();
+
+/* Guide expansion — Day 1 start here */
+(function(){
+"use strict";
+var guide=document.getElementById("guide");if(!guide)return;
+var css=".gd-day1{border:2px solid #ffb3c1;border-radius:18px;padding:20px;background:linear-gradient(180deg,#fff,#fff3e6);margin-bottom:16px}"
++".gd-day1 h3{margin:0 0 4px;font-size:23px}.gd-orange li:before{background:#ff7a59}"
++".gd-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}@media(max-width:820px){.gd-cols{grid-template-columns:1fr}}"
++".gd-ex{background:#fff;border:1px dashed #e8bcc4;border-radius:14px;padding:14px 16px;line-height:1.7;margin-top:14px;font-size:14px}"
++".gd-check{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}"
++".gd-check span{background:#211922;color:#fff;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700}";
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+function steps(list){return "<ol class='gd-steps gd-orange'>"+list.map(function(s){return "<li><b>"+s[0]+"</b><span>"+s[1]+"</span></li>"}).join("")+"</ol>"}
+var day1=document.createElement("div");day1.className="gd-day1";day1.id="guideDay1";
+day1.innerHTML="<h3>🌱 Day 1 · Start Here — Account, Logo, Boards and Your First Pin</h3>"
++"<p class='gd-sub'>Do this one time on Day 1. It takes about 30 to 45 minutes. Then every day is easy.</p>"
++"<div class='gd-cols'><div>"
++steps([
+["Open your Pinterest account","Go to pinterest.com. Click Sign up. Use your email or Google. Choose a <b>business account</b> if Pinterest asks. It is free and it shows your clicks."],
+["Pick your topic","Choose one category only. Example: Travel, Food, or Home Decor. One topic = clear account = more trust."],
+["Write your profile name with a keyword","Use words people search for. Example: <b>Home Decor Ideas | Small Space Tips</b>. Not only your name."],
+["Write a short bio","2 short lines. Example: <i>Easy home ideas every day. Save my Pins for small space tips and budget finds.</i>"],
+["Make your logo","Make a free logo in Canva. Use 1 big letter or 1 simple icon. Use 2 colors only. Make it square. Download PNG."],
+["Add your logo to Pinterest","On Pinterest: Settings → Edit profile → upload your logo as profile photo. People must see it clearly, even small."]])
++"</div><div>"
++steps([
+["Create your first boards","Go to your profile. Click Create board. Make 3 to 5 boards. Use keyword names from the board bank in this tool."],
+["Write board descriptions","1 or 2 lines with keywords. Example: <i>Budget travel tips, packing hacks and travel essentials for easy trips.</i> Keep boards public."],
+["Make your first Pin here","In Title Studio: choose category, type product, click Suggest titles, click one title. The title goes into the title box and your image is made."],
+["Use SEO keywords in your post","SEO = words people search. Put the main keyword in the title, in the first line of the description, and in the board name. The tool does this for you. Do not stuff many keywords. Write like a human."],
+["Upload your Pin","Download the PNG. On Pinterest: Create → Create Pin → upload the image. Paste title and description from your post."],
+["Add your link and publish","Paste your affiliate link in the link box. Keep #ad in the description. Choose your board. Click Publish. Then click your Pin and test: does the link open the right page?"]])
++"</div></div>"
++"<div class='gd-ex'><b>✍️ Copy these examples and change the words:</b><br>"
++"Profile name: <b>Budget Travel Tips | Packing Hacks</b> · Bio: <i>Easy travel tips and packing ideas. Save my Pins before your next trip.</i><br>"
++"Board names: <b>Budget Travel Tips</b> · <b>Packing Hacks</b> · <b>Travel Essentials</b> · <b>Dream Destinations</b><br>"
++"Pin title with keyword first: <b>Packing Cubes Checklist: Save This Pin</b> · Link box: your affiliate link · Description starts with keywords + #ad.</div>"
++"<div class='gd-check'><span>✅ Account open</span><span>✅ Logo added</span><span>✅ 3–5 boards</span><span>✅ First Pin made</span><span>✅ SEO post copied</span><span>✅ Image uploaded</span><span>✅ Link tested</span><span>🎉 Day 1 done!</span></div>";
+var grid=guide.querySelector(".gd-grid");
+if(grid){guide.insertBefore(day1,grid)}else{guide.appendChild(day1)}
+})();
+
+(function(){var s=document.createElement("style");s.textContent=".gd-cols>div:last-child .gd-steps{counter-reset:gd 6}";document.head.appendChild(s)})();
