@@ -235,7 +235,7 @@ var qs=QUERIES[catKey()]||QUERIES.home;var q=qs[counter%qs.length];
 var prod=el("tsProduct").value.trim();
 status.textContent="🖼️ Loading a copyright-free "+catLabel()+" image… (curated category photo first, filtered free-photo backup)";
 var chain;
-var cur=curatedList(catKey());var rot=cur.slice(counter%cur.length).concat(cur.slice(0,counter%cur.length));chain=tryList(rot).catch(function(){return openverse(q)}).catch(function(){return wikimedia(prod)}).catch(function(){return wikimedia(q)})}
+var cur=curatedList(catKey());var rot=cur.slice(counter%cur.length).concat(cur.slice(0,counter%cur.length));chain=tryList(rot).catch(function(){return openverse(q)}).catch(function(){return wikimedia(q)})
 /* product text is never a photo query: it produced irrelevant/unsafe matches */
 loading=chain.catch(function(){status.textContent="🖼️ Trying curated category photos…";return tryList(cur)})
 .catch(function(){status.textContent="🖼️ Retrying curated category photos…";used=used.filter(function(k){return cur.every(function(c){return imgKey(c)!==k})});saveUsed();return tryList(cur)})
