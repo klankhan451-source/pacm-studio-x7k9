@@ -30,9 +30,9 @@ sec.innerHTML="<h2>✨ Title Studio — suggest, pick, post</h2>"
 +"<p class='sub' id='tsStatus' style='margin-top:12px'></p>"
 +"<div class='ts-out'><div><label>Pin image preview · 1000 × 1500</label><canvas id='tsCanvas' width='1000' height='1500'></canvas></div>"
 +"<div><label for='tsPost'>Full Pinterest post — ready to copy &amp; publish</label><textarea id='tsPost'></textarea></div></div>";
-var wrap=document.querySelector(".wrap");
-var firstCard=wrap?wrap.querySelector(".card"):null;
-if(firstCard&&firstCard.nextSibling){wrap.insertBefore(sec,firstCard.nextSibling)}else if(wrap){wrap.appendChild(sec)}
+var wrapEl=document.querySelector(".wrap");
+var firstCard=wrapEl?wrapEl.querySelector('.card'):null;
+   if(firstCard&&firstCard.nextSibling){wrapEl.insertBefore(sec,firstCard.nextSibling)}else if(wrapEl){wrapEl.appendChild(sec)}
 function el(id){return document.getElementById(id)}
 function cat(){return (window.CATS&&setup&&CATS[setup.cat])||{label:"Pinterest",kw:["pinterest ideas"],boards:["My Board"],angles:["beginner friendly"],who:"Pinterest users"}}
 function product(){var v=el("tsProduct").value.trim();if(v)return v;if(typeof setup!=="undefined"){if(setup.offer&&setup.offer.trim())return setup.offer.trim();if(setup.topic&&setup.topic.trim())return setup.topic.trim()}return cat().kw[0]}
