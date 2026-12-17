@@ -215,7 +215,7 @@
     setTimeout(renderBonus, 2600); setTimeout(function () { var s = $('tsSuggest'); if (s) s.click(); }, 1200); setTimeout(function () { var first = null; document.querySelectorAll('button').forEach(function (b) { if (!first && b.textContent.indexOf('LISTICLE') >= 0) first = b; }); if (first) first.click(); }, 2200);
   }
   function init() { var pp = $('tsProduct'); if (pp) { var known = Object.keys(EX).map(function (k) { return EX[k][1]; }).concat(['wedding planner']); if (known.indexOf(pp.value.trim()) >= 0 && pp.value.trim() !== EX[catKey()][1]) pp.value = EX[catKey()][1]; }
-    build();
+    build(); if (!document.body.dataset.galleryInit) { document.body.dataset.galleryInit = '1'; setTimeout(function () { var s = $('tsSuggest'); if (s) s.click(); }, 600); setTimeout(function () { var first = null; document.querySelectorAll('button').forEach(function (b) { if (!first && b.textContent.indexOf('LISTICLE') >= 0) first = b; }); if (first) first.click(); }, 1600); }
     var c = $('cat');
     if (c && !c.dataset.galleryBound) { c.dataset.galleryBound = '1'; c.addEventListener('change', onCategory); }
     var p = $('tsProduct');
