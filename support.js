@@ -56,7 +56,7 @@ setTimeout(run,700);setTimeout(run,1800);
 
 /* Included bonuses + Day1 buyer-test fixes. */
 (function(){
-function $(id){return document.getElementById(id);}
+(function(){function $(id){return document.getElementById(id);}
 var EX={home:['Cozy Small-Space Storage Ideas','storage boxes','Small Apartment Storage Ideas | Cozy Home Organization'],food:['Easy Weeknight Dinners','air fryer','15-Minute Weeknight Dinners | Easy Family Meals'],fashion:['Affordable Summer Outfits','linen dress','Summer Outfit Ideas | Affordable Style Finds'],beauty:['Simple Morning Skincare','vitamin C serum','Morning Skincare Routine | Glowing Skin Tips'],fitness:['Beginner Home Workouts','resistance bands','Beginner Home Workout Plan | No Gym Needed'],diy:['Cozy Weekend Craft Projects','craft storage cart','Weekend DIY Projects | Cozy Craft Room Ideas'],travel:['Dreamy Weekend Getaways','packing cubes','Weekend Getaway Packing List | Travel Tips'],parenting:['Calm Family Routines','kids activity book','Family Routine Ideas | Calm Home Tips'],finance:['Simple Budget Habits','budget planner','Monthly Budget Checklist | Save Money Tips'],blog:['Cozy Creator Workspace','laptop stand','Creator Workspace Setup | Blogging Tips'],garden:['Sunlit Balcony Garden','herb garden kit','Balcony Garden Ideas | Grow Herbs at Home'],wedding:['Elegant Budget Wedding Details','wedding table decor','Budget Wedding Decor Ideas | Elegant Details']};
 function catKey(){var c=$('cat');return c?c.value:'home';}
 function catLabel(){var c=$('cat');return c&&c.options[c.selectedIndex]?c.options[c.selectedIndex].text:'your category';}
