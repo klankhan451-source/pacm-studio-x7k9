@@ -186,7 +186,7 @@ function cleanText(s){
     s=s.replace(/Budget Travel Hacks/g,title+' Ideas');
     s=s.replace(/Family Travel Deals/g,title+' Finds');
     s=s.replace(/budget travel tips/gi,topic);
-    s=s.replace(/travel tips/gi,topic+' tips');
+    s=s.replace(/travel tips/gi,topic+' tips');s=s.replace(/Packing Hacks/g,title+' Hacks');s=s.replace(/packing hacks/gi,topic+' hacks');s=s.replace(/Travel Essentials/g,title+' Essentials');s=s.replace(/travel essentials/gi,topic+' essentials');s=s.replace(/Dream Destinations/g,title+' Ideas');s=s.replace(/Packing Cubes Checklist/g,title+' Checklist');s=s.replace(/packing cubes/gi,topic);s=s.replace(/small apartment decor/gi,topic);
   }
   var pins=parseInt((($('pins')||{}).value||'5'),10)||5;
   s=s.replace(/Make 5 supporting Pin\(s\)/g,'Make '+Math.max(0,pins-1)+' supporting Pin(s)');
@@ -201,7 +201,7 @@ function cleanAll(){
     var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
     nodes.forEach(function(n){var v=cleanText(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v});
     $$('textarea').forEach(function(t){var v=cleanText(t.value);if(v!==t.value)t.value=v});
-    /* Hide non-CC0 / person gallery items. */
+    /* Hide non-CC0 / person gallery items. */$$('img').forEach(function(im){var d=((im.alt||'')+' '+(im.title||''));if(/CC BY/.test(d)||PERSON.test(d)||/Prince Charles|Lady Diana|Royal Wedding/i.test(d)){var w=im.closest('button')||im;w.style.display='none'}});
     $$('button').forEach(function(b){
       var t=b.textContent||'';
       if(/CC BY(?!-SA 4\.0 \u00B7 keep)/.test(t)&&/Photo by|CC BY/.test(t)&&b.querySelector('img'))b.style.display='none';
