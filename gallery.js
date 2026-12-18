@@ -115,7 +115,7 @@
       ctx.font = '700 34px Arial, sans-serif';
       ctx.fillStyle = '#555';
       var prod = product(); if (prod) ctx.fillText('Featuring: ' + prod, W / 2, H - 152); ctx.fillStyle = '#e60023'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(W / 2 - 260, H - 122, 520, 72, 36); else ctx.rect(W / 2 - 260, H - 122, 520, 72); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.font = '900 38px Arial, sans-serif'; ctx.fillText('TAP TO LEARN MORE →', W / 2, H - 74); ctx.fillStyle = '#666666'; ctx.font = '600 23px Arial, sans-serif'; ctx.fillText('Songlap Deals · #ad', W / 2, H - 18);
-      if (status) status.textContent = 'Copyright-free image: ' + (item.license || 'Free license') + ' - ' + (item.title || 'Category photo') + '. Tap Download Pin to save.';
+      if (window.PACM_MARK_USED) window.PACM_MARK_USED(item.url, item.title || 'Category photo', item.license || 'Free license', img); if (status) status.textContent = 'New photo (no repeat): ' + item.url + ' - ' + (item.license || 'Free license') + '. Tap Download Pin to save.';
     };
     img.onerror = function () { if (status) status.textContent = 'That photo could not load - tap another gallery photo.'; };
     img.src = item.url;
