@@ -80,7 +80,7 @@ var board=c.boards[seed%c.boards.length],angle=c.angles[seed%c.angles.length];
 var link=(typeof setup!=="undefined"&&setup.link&&setup.link.trim())?setup.link.trim():"(add your affiliate link in setup above)";
 var goal=(typeof setup!=="undefined"&&setup.goal)?setup.goal:"affiliate sales";
 var desc=title+" — made for "+c.who+". If you are searching for "+kw+", "+kw2+" or "+kw3+", this "+angle+" guide shows you exactly where to start, what to avoid, and why I recommend "+p+" for this. Tap through for the full breakdown, honest pros and cons, and the link to check the latest price. Save this Pin so you can find it later!";
-var post="📌 PIN TITLE\n"+title+"\n\n📝 DESCRIPTION (copy into Pinterest)\n"+desc+"\n\n#ad · I may earn a commission from qualifying purchases made through my link, at no extra cost to you.\n\n📌 BOARD\n"+board+"\n\n🔗 DESTINATION LINK\n"+link+"\n\n🖼️ IMAGE\n1000 × 1500 px Pin image (download it with the button above). Text overlay: "+title.toUpperCase()+"\n\n♿ ALT TEXT\n"+title+". "+C(angle)+" ideas about "+kw+" featuring "+p+", created for "+c.who+".\n\n💬 FIRST COMMENT / CTA\nWant the full guide? Tap the Pin to see "+p+" and my complete "+kw+" checklist. Which tip will you try first? 👇\n\n🏷️ KEYWORDS\n"+kw+", "+kw2+", "+kw3+", "+p.toLowerCase()+"\n\n#️⃣ HASHTAGS\n"+hashtag(kw)+" "+hashtag(kw2)+" "+hashtag(p)+" #PinterestTips #AffiliateMarketing\n\n🎯 GOAL\n"+C(goal)+" · Category: "+c.label;
+var post="📌 PIN TITLE\n"+title+"\n\n📝 DESCRIPTION (copy into Pinterest)\n"+desc+"\n\n#ad · I may earn a commission from qualifying purchases made through my link, at no extra cost to you.\n\n📌 BOARD\n"+board+"\n\n🔗 DESTINATION LINK\n"+link+"\n\n🖼️ IMAGE\n1000 × 1500 px Pin image (download it with the button above). Pin title in white panel below clear photo: "+title.toUpperCase()+"\n\n♿ ALT TEXT\n"+title+". "+C(angle)+" ideas about "+kw+" featuring "+p+", created for "+c.who+".\n\n💬 FIRST COMMENT / CTA\nWant the full guide? Tap the Pin to see "+p+" and my complete "+kw+" checklist. Which tip will you try first? 👇\n\n🏷️ KEYWORDS\n"+kw+", "+kw2+", "+kw3+", "+p.toLowerCase()+"\n\n#️⃣ HASHTAGS\n"+hashtag(kw)+" "+hashtag(kw2)+" "+hashtag(p)+" #PinterestTips #AffiliateMarketing\n\n🎯 GOAL\n"+C(goal)+" · Category: "+c.label;
 el("tsPost").value=post;
 drawPin(title,p,c,angle);
 el("tsStatus").textContent="✅ Full post + 1000 × 1500 Pin image generated for \""+title+"\". Copy the post, download the PNG, and publish.";
@@ -95,29 +95,29 @@ function rr(x,y,w,h,r){var ctx=el("tsCanvas").getContext("2d");ctx.beginPath();c
 function wrap(ctx,text,maxW){var words=text.split(" "),lines=[],line="";words.forEach(function(w){var t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t});if(line)lines.push(line);return lines}
 function drawPin(title,p,c,angle){
 var cv=el("tsCanvas"),ctx=cv.getContext("2d"),th=THEMES[el("tsTheme").value]||THEMES.red;
-var g=ctx.createLinearGradient(0,0,1000,1500);g.addColorStop(0,th.a);g.addColorStop(1,th.b);ctx.fillStyle=g;ctx.fillRect(0,0,1000,1500);
+var g=ctx.createLinearGradient(0,0,1000,1000);g.addColorStop(0,th.a);g.addColorStop(1,th.b);ctx.fillStyle=g;ctx.fillRect(0,0,1000,1000);
 ctx.globalAlpha=.16;ctx.fillStyle="#ffffff";
 [[880,120,300],[60,1380,340],[920,760,150],[90,520,110]].forEach(function(o){ctx.beginPath();ctx.arc(o[0],o[1],o[2],0,7);ctx.fill()});
-ctx.globalAlpha=1;ctx.textAlign="center";
+ctx.globalAlpha=1;ctx.fillStyle="#ffffff";ctx.fillRect(0,1000,1000,500);ctx.fillStyle="#e60023";ctx.fillRect(0,1000,1000,8);ctx.textAlign="center";
 var label=c.label.replace(/^[^A-Za-z]+/,"").toUpperCase();
 ctx.font="800 34px Arial, sans-serif";var lw=Math.min(860,ctx.measureText(label).width+90);
-ctx.fillStyle=th.pill;rr(500-lw/2,84,lw,74,37);ctx.fill();
-ctx.fillStyle=th.pillInk;ctx.fillText(label,500,133);
-var size=96,lines=[];
-while(size>44){ctx.font="900 "+size+"px Arial, sans-serif";lines=wrap(ctx,title,830);if(lines.length<=6&&lines.length*size*1.12<640)break;size-=6}
-ctx.fillStyle=th.ink;var y=300;
-lines.forEach(function(l){ctx.fillText(l,500,y);y+=size*1.12});
-y+=26;ctx.fillStyle=th.sub;ctx.fillRect(430,y,140,8);y+=78;
-ctx.font="700 42px Arial, sans-serif";ctx.fillStyle=th.sub;
-wrap(ctx,"Featuring: "+C(p),820).slice(0,2).forEach(function(l){ctx.fillText(l,500,y);y+=52});
-y+=34;ctx.font="700 40px Arial, sans-serif";ctx.fillStyle=th.ink;ctx.textAlign="left";
-["✓ "+C(angle)+" approach","✓ Beginner friendly steps","✓ Save this Pin for later"].forEach(function(b){ctx.fillText(b,190,y);y+=62});
+ctx.fillStyle="#e60023";rr(500-lw/2,1032,lw,58,29);ctx.fill();
+ctx.fillStyle="#ffffff";ctx.fillText(label,500,1071);
+var size=68,lines=[];
+while(size>38){ctx.font="900 "+size+"px Arial, sans-serif";lines=wrap(ctx,title,860);if(lines.length*size*1.08<205)break;size-=4}
+ctx.fillStyle="#111111";var y=1158;
+lines.forEach(function(l){ctx.fillText(l,500,y);y+=size*1.08});
+y=1348;
+ctx.font="700 34px Arial, sans-serif";ctx.fillStyle="#555555";
+wrap(ctx,"Featuring: "+C(p),860).slice(0,1).forEach(function(l){ctx.fillText(l,500,y)});
 ctx.textAlign="center";
-ctx.fillStyle=th.cta;rr(190,1246,620,104,52);ctx.fill();
-ctx.fillStyle=th.ctaInk;ctx.font="900 44px Arial, sans-serif";ctx.fillText("TAP TO LEARN MORE →",500,1314);
-ctx.fillStyle=th.sub;ctx.font="700 30px Arial, sans-serif";
-ctx.fillText("Pinterest Affiliate Cash Machine · Songlap Deals",500,1416);
-ctx.font="600 26px Arial, sans-serif";ctx.fillText("#ad · Affiliate link — I may earn a commission",500,1458);
+["✓ "+C(angle)+" approach","✓ Beginner friendly steps","✓ Save this Pin for later"].forEach(function(){});/* clear design: no bullet text */
+ctx.textAlign="center";
+ctx.fillStyle="#e60023";rr(240,1378,520,72,36);ctx.fill();
+ctx.fillStyle="#ffffff";ctx.font="900 38px Arial, sans-serif";ctx.fillText("TAP TO LEARN MORE →",500,1426);
+ctx.fillStyle="#666666";ctx.font="600 23px Arial, sans-serif";
+ctx.fillText("Songlap Deals · #ad · Affiliate link — I may earn a commission",500,1482);
+/* #ad is in the footer line above */
 }
 function download(){
 if(!el("tsPost").value)generate();
@@ -196,36 +196,36 @@ function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w
 function drawPhoto(){
 if(!lastImg)return;var cv=el("tsCanvas"),ctx=cv.getContext("2d");
 var title=el("tsTitle").value.trim()||"Pinterest Ideas",prod=el("tsProduct").value.trim();
-var accent=ACCENT[el("tsTheme").value]||ACCENT.red;
-var scale=Math.max(1000/lastImg.naturalWidth,1500/lastImg.naturalHeight);
+var accent="#e60023";/* Clear layout is the default for every category and style: red chip, white panel. */
+var scale=Math.max(1000/lastImg.naturalWidth,1000/lastImg.naturalHeight);
 var w=lastImg.naturalWidth*scale,h=lastImg.naturalHeight*scale;
-ctx.drawImage(lastImg,(1000-w)/2,(1500-h)/2,w,h);
-var g=ctx.createLinearGradient(0,0,0,1500);g.addColorStop(0,"rgba(0,0,0,.62)");g.addColorStop(.45,"rgba(0,0,0,.28)");g.addColorStop(1,"rgba(0,0,0,.78)");ctx.fillStyle=g;ctx.fillRect(0,0,1000,1500);
-ctx.textAlign="center";ctx.shadowColor="rgba(0,0,0,.55)";ctx.shadowBlur=14;
+ctx.save();ctx.beginPath();ctx.rect(0,0,1000,1000);ctx.clip();ctx.drawImage(lastImg,(1000-w)/2,(1000-h)/2,w,h);ctx.restore();
+/* Photo above stays completely clear: no gradient, chip or text over it. All text goes in the white panel below. */ctx.fillStyle="#ffffff";ctx.fillRect(0,1000,1000,500);ctx.fillStyle="#e60023";ctx.fillRect(0,1000,1000,8);
+ctx.textAlign="center";ctx.shadowBlur=0;
 var label=catLabel().toUpperCase();ctx.font="800 33px Arial, sans-serif";
 var lw=Math.min(860,ctx.measureText(label).width+90);
-ctx.fillStyle=accent;rr(ctx,500-lw/2,78,lw,72,36);ctx.fill();
-ctx.fillStyle="#ffffff";ctx.fillText(label,500,126);
-var size=94,lines=[];while(size>44){ctx.font="900 "+size+"px Arial, sans-serif";lines=wrap(ctx,title,830);if(lines.length<=6&&lines.length*size*1.12<620)break;size-=6}
-ctx.fillStyle="#ffffff";var y=292;lines.forEach(function(l){ctx.fillText(l,500,y);y+=size*1.12});
-y+=22;ctx.shadowBlur=0;ctx.fillStyle="#ffffff";ctx.fillRect(430,y,140,8);y+=72;ctx.shadowBlur=12;
-if(prod){ctx.font="700 41px Arial, sans-serif";ctx.fillStyle="#ffe9ee";wrap(ctx,"Featuring: "+prod,820).slice(0,2).forEach(function(l){ctx.fillText(l,500,y);y+=52});y+=26}
-ctx.font="700 39px Arial, sans-serif";ctx.fillStyle="#ffffff";ctx.textAlign="left";
-["✓ Beginner friendly steps","✓ Honest, save-worthy tips","✓ Save this Pin for later"].forEach(function(b){ctx.fillText(b,190,y);y+=60});
+ctx.fillStyle=accent;rr(ctx,500-lw/2,1032,lw,58,29);ctx.fill();
+ctx.fillStyle="#ffffff";ctx.fillText(label,500,1071);
+var size=68,lines=[];while(size>38){ctx.font="900 "+size+"px Arial, sans-serif";lines=wrap(ctx,title,860);if(lines.length*size*1.08<205)break;size-=4}
+ctx.fillStyle="#111111";var y=1158;lines.forEach(function(l){ctx.fillText(l,500,y);y+=size*1.08});
+y=1348;ctx.shadowBlur=0;
+if(prod){ctx.font="700 34px Arial, sans-serif";ctx.fillStyle="#555555";wrap(ctx,"Featuring: "+prod,860).slice(0,1).forEach(function(l){ctx.fillText(l,500,y)})}
+ctx.textAlign="center";
+/* No bullet text over the photo or in the panel: clear design only. */
 ctx.textAlign="center";ctx.shadowBlur=0;
-ctx.fillStyle="#ffffff";rr(ctx,190,1236,620,104,52);ctx.fill();
-ctx.fillStyle=accent;ctx.font="900 44px Arial, sans-serif";ctx.fillText("TAP TO LEARN MORE →",500,1304);
-ctx.fillStyle="#ffffff";ctx.font="700 29px Arial, sans-serif";
-ctx.fillText("Pinterest Affiliate Cash Machine · Songlap Deals",500,1402);
-ctx.font="600 24px Arial, sans-serif";ctx.fillStyle="#ffd9e0";
-var credit=lastCand?("Photo: "+lastCand.credit+" · "+lastCand.license):"";
-if(credit.length>78)credit=credit.slice(0,77)+"…";
-ctx.fillText(credit,500,1442);
-ctx.fillText("#ad · Affiliate link — I may earn a commission",500,1476);
+ctx.fillStyle=accent;rr(ctx,240,1378,520,72,36);ctx.fill();
+ctx.fillStyle="#ffffff";ctx.font="900 38px Arial, sans-serif";ctx.fillText("TAP TO LEARN MORE →",500,1426);
+ctx.fillStyle="#666666";ctx.font="700 23px Arial, sans-serif";
+/* brand, credit and #ad share the single footer line below */
+ctx.font="600 23px Arial, sans-serif";ctx.fillStyle="#666666";
+var credit="Songlap Deals · #ad"+(lastCand?(" · Photo: "+lastCand.credit+" · "+lastCand.license):"");
+if(credit.length>86)credit=credit.slice(0,85)+"…";
+ctx.fillText(credit,500,1482);
+/* #ad is in the footer line above */
 }
 function updateCredit(){
 var post=el("tsPost");if(!post||!lastCand)return;
-var line="1000 × 1500 px Pin image with copyright-free photo (download it with the button above). Photo credit: "+lastCand.credit+" · License: "+lastCand.license+(lastCand.page?" · "+lastCand.page:"")+" · Text overlay: "+el("tsTitle").value.toUpperCase();
+var line="1000 × 1500 px Pin image with copyright-free photo (download it with the button above). Photo credit: "+lastCand.credit+" · License: "+lastCand.license+(lastCand.page?" · "+lastCand.page:"")+" · Pin title in white panel below clear photo: "+el("tsTitle").value.toUpperCase();
 if(/🖼️ IMAGE\n[^\n]*/.test(post.value))post.value=post.value.replace(/🖼️ IMAGE\n[^\n]*/,"🖼️ IMAGE\n"+line);
 else post.value+="\n\n🖼️ IMAGE CREDIT\n"+line;
 }
