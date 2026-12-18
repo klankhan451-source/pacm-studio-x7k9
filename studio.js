@@ -127,7 +127,7 @@ el("tsStatus").textContent="⬇ Pin image downloaded: "+name+"-1000x1500.png (10
 if(typeof toast==="function")toast("Pin PNG downloaded ⬇")},"image/png");
 }
 el("tsProduct").value=saved.product||((typeof setup!=="undefined"&&(setup.offer||setup.topic))||"");
-el("tsTitle").value=saved.title||"";
+el("tsTitle").value=(saved.title||"").replace(/^Listicle\s*/i,"");
 if(saved.theme)el("tsTheme").value=saved.theme;
 el("tsSuggest").onclick=function(){suggest()};
 el("tsShuffle").onclick=function(){seed++;suggest()};
