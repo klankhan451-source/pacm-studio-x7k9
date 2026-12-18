@@ -225,7 +225,7 @@
       p.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(renderBonus, 700); });
     }
     document.querySelectorAll('button').forEach(function (btn) {
-      if (btn.textContent.trim() === 'New image' && !btn.dataset.galleryBound) {
+      if (btn.textContent.trim() === 'New image (gallery cycle disabled; studio no-repeat handles it)' && !btn.dataset.galleryBound) {
         btn.dataset.galleryBound = '1';
         btn.addEventListener('click', function (ev) {
           if (!galleryItems.length) return;
