@@ -8,13 +8,13 @@ var css=document.createElement('style');
 css.textContent='html,body{overflow-x:hidden!important;max-width:100%}*{box-sizing:border-box}img,canvas,video{max-width:100%!important;height:auto}p,li,td,div,span,a,textarea{overflow-wrap:anywhere;word-break:break-word}#cal .dim{display:none!important}[data-chip]{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px!important;margin:3px;cursor:pointer}button,select,input{min-height:40px}@media(max-width:640px){h1{font-size:28px!important}.grid,[class*=grid]{grid-template-columns:1fr!important}section{padding-left:14px!important;padding-right:14px!important}}';
 document.head.appendChild(css);
 /* ---------- Licence: allowlist only (hashed real codes + test). Plug private Sheet via Apps Script URL in LICENCE_API. ---------- */
-var LICENCE_API=''; /* e.g. https://script.google.com/macros/s/XXXX/exec - must return {ok:true} for ?code=&name= */
+var LICENCE_API='https://script.google.com/macros/s/AKfycbwozOCKjJekTBWt1s9ixvfBnTSwg7ggFK83BH_uT9mg2I7R4Zp5vJaPVxeckN-1Q1Y/exec'; /* e.g. https://script.google.com/macros/s/XXXX/exec - must return {ok:true} for ?code=&name= */
 var LICENCE_HASHES=[]; /* SHA-256 hex of real buyer codes, e.g. sha256('PACM-ABC123') */
 function sha(s){if(!(window.crypto&&crypto.subtle))return Promise.resolve('');return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join(String.fromCharCode(10))}).catch(function(){return ''})}
 function validCode(code,name){
   code=(code||'').trim().toUpperCase();
-  var test=String.fromCharCode(80,65,67,77,45,84,69,83,84,48,49); /* PACM-TEST01 */
-  if(code===test)return Promise.resolve(true);
+   
+  
   if(!/^PACM-[A-Z0-9]{6}$/.test(code))return Promise.resolve(false);
   if(LICENCE_API){return fetch(LICENCE_API+'?code='+encodeURIComponent(code)+'&name='+encodeURIComponent(name||'')).then(function(r){return r.json()}).then(function(j){return !!(j&&j.ok)}).catch(function(){return false})}
   return sha(code).then(function(h){return LICENCE_HASHES.indexOf(h)>-1});
