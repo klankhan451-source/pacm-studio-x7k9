@@ -32,7 +32,7 @@
   function curatedItems() {
     if (!window.PACM_CURATED_LIST) return [];
     return window.PACM_CURATED_LIST(catKey()).map(function (c) {
-      return { url: c.url, thumbnail: c.thumb, title: 'Curated ' + catLabel() + ' photo', license: c.license };
+      return { url: c.url, thumbnail: c.thumb, thumb: c.thumb, title: 'Curated ' + catLabel() + ' photo', license: c.license, credit: c.credit || c.license, source: 'Curated', page: c.page || '' };
     });
   }
   function renderGallery(items) {
@@ -54,9 +54,9 @@
     });
     if (note) note.textContent = items.length + ' relevant safe photos for ' + catLabel() + ' - tap one to use it on the Pin.';
   }
-  function loadGallery() {
+  var gallerySeq = 0; function loadGallery() { var seq = ++gallerySeq; var k = catKey(); var curated = curatedItems(); setTimeout(function(){ loadExtras(seq, k, curated); }, 0);
     chosenIndex = -1;
-    renderGallery(curatedItems());
+    renderGallery(curated);
     return; var queries = (window.PACM_QUERIES && window.PACM_QUERIES[catKey()]) || [];
     if (!queries.length) return;
     var key = catKey();
@@ -82,9 +82,9 @@
         return true;
       }).slice(0, 24);
       renderGallery(merged);
-    }).catch(function () { renderGallery(curatedItems()); });
+    }).catch(function () { renderGallery(curated); });
   }
-  function drawChosen(item) {
+  function loadExtras(seq, k, curated) { var note = document.getElementById('photoGalleryNote'); if (note) note.textContent = 'Curated ' + catLabel() + ' photos first. Loading more free photos from Openverse / Wikimedia…'; if (!window.PACM_FETCH_EXTRAS) return; window.PACM_FETCH_EXTRAS(k, 12).then(function(list) { if (seq !== gallerySeq || catKey() !== k) return; var seen = {}; curated.forEach(function(c) { seen[c.url] = 1; }); var extras = (list || []).filter(function(c) { return c && c.url && !seen[c.url]; }).map(function(c) { return { url: c.url, thumbnail: c.thumb || c.url, thumb: c.thumb || c.url, title: c.title || 'Free photo', license: c.license || '', credit: c.credit || '', source: c.source || '', page: c.page || '' }; }); renderGallery(curated.concat(extras)); var n2 = document.getElementById('photoGalleryNote'); if (n2) n2.textContent = 'Showing ' + curated.length + ' curated + ' + extras.length + ' free ' + catLabel() + ' photos (Openverse / Wikimedia, safety and relevance filtered). Tap one to use it; New image never repeats until the free pool is exhausted.'; }).catch(function() { if (seq === gallerySeq && catKey() === k && note) note.textContent = 'Showing ' + curated.length + ' curated ' + catLabel() + ' photos. Free extras could not load right now.'; }); } function drawChosen(item) { var k = catKey(); if (window.PACM_SET_PHOTO) { window.PACM_SET_PHOTO({ url: item.url, thumb: item.thumbnail || item.url, title: item.title || 'Category photo', license: item.license || '', credit: item.credit || item.license || '', source: item.source || 'Curated', page: item.page || '' }, k); return; }
     var canvas = $('tsCanvas');
     var status = $('tsStatus');
     if (!canvas) return;
@@ -207,12 +207,12 @@
   }
   function onCategory() {
     var p = $('tsProduct');
-    if (p) p.value = EX[catKey()][1];
+    if (p) { p.value = EX[catKey()][1]; p.dispatchEvent(new Event('input', {bubbles:true})); }
     renderBonus();
     guideExample();
     loadGallery();
-    setTimeout(renderBonus, 1400);
-    setTimeout(renderBonus, 2600); setTimeout(function () { var s = $('tsSuggest'); if (s) s.click(); }, 0); setTimeout(function () { var first = null; document.querySelectorAll('button').forEach(function (b) { if (!first && b.textContent.indexOf('LISTICLE') >= 0) first = b; }); if (first) { var t = $('tsTitle'); if (t) { t.value = first.textContent.replace(/^LISTICLE\s*/, '').trim(); t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new Event('change', { bubbles: true })); } document.querySelectorAll('button').forEach(function (b) { if (b.textContent.indexOf('Generate full post') >= 0) b.click(); }); } }, 2200);
+    renderBonus();
+    var s=document.getElementById('tsSuggest');if(s)s.click();var first=null;document.querySelectorAll('button').forEach(function(b){if(!first&&b.textContent.indexOf('LISTICLE')>=0)first=b});var t=document.getElementById('tsTitle');if(first&&t){t.value=first.textContent.replace(/^LISTICLE\s*/,'').trim();t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}var g=document.getElementById('tsGen');if(g)g.click();
   }
   function init() { var pp = $('tsProduct'); if (pp) { var known = Object.keys(EX).map(function (k) { return EX[k][1]; }).concat(['wedding planner']); if (known.indexOf(pp.value.trim()) >= 0 && pp.value.trim() !== EX[catKey()][1]) pp.value = EX[catKey()][1]; }
     build(); if (!document.body.dataset.galleryInit) { document.body.dataset.galleryInit = '1'; setTimeout(function () { var s = $('tsSuggest'); if (s) s.click(); }, 600); setTimeout(function () { var first = null; document.querySelectorAll('button').forEach(function (b) { if (!first && b.textContent.indexOf('LISTICLE') >= 0) first = b; }); if (first) { var t = $('tsTitle'); if (t) { t.value = first.textContent.replace(/^LISTICLE\s*/, '').trim(); t.dispatchEvent(new Event('input', { bubbles: true })); t.dispatchEvent(new Event('change', { bubbles: true })); } document.querySelectorAll('button').forEach(function (b) { if (b.textContent.indexOf('Generate full post') >= 0) b.click(); }); } }, 1600); }
