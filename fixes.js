@@ -145,7 +145,7 @@ setTimeout(function(){
 function fixProgress(){
   var doneEl=$('stDone');if(!doneEl)return;
   var done=parseInt(doneEl.textContent,10)||0;
-  if($('stPct'))$('stPct').textContent=(done/450*100).toFixed(1);
+  if($('stPct'))$('stPct').textContent=(done/450*100).toFixed(1)+'%';
   var start=($('start')||{}).value;
   if(start&&$('stLeft')){
     var elapsed=Math.floor((new Date(new Date().toISOString().slice(0,10)+'T12:00:00')-new Date(start+'T12:00:00'))/86400000);
