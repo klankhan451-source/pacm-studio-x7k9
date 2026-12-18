@@ -93,16 +93,16 @@
     img.onload = function () {
       var ctx = canvas.getContext('2d');
       var W = canvas.width, H = canvas.height;
-      var scale = Math.max(W / img.width, H / img.height);
+      var scale = Math.max(W / img.width, (H - 500) / img.height);
       var w = img.width * scale, h = img.height * scale;
-      ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+      /* Clear layout (default for every category/style): photo stays clear on top, all text in the white panel below. */ ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H - 500); ctx.clip(); ctx.drawImage(img, (W - w) / 2, (H - 500 - h) / 2, w, h); ctx.restore();
       var titleEl = $('tsTitle');
       var title = titleEl && titleEl.value.trim() ? titleEl.value.trim() : EX[catKey()][2];
-      ctx.fillStyle = 'rgba(255,255,255,0.94)';
-      ctx.fillRect(0, H - 330, W, 330);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, H - 500, W, 500);
       ctx.fillStyle = '#e60023';
-      ctx.fillRect(0, H - 330, W, 14);
-      ctx.fillStyle = '#111';
+      ctx.fillRect(0, H - 500, W, 8);
+      ctx.textAlign = 'center'; var chip = catLabel().toUpperCase(); ctx.font = '800 33px Arial, sans-serif'; var cw = Math.min(860, ctx.measureText(chip).width + 90); ctx.fillStyle = '#e60023'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(W / 2 - cw / 2, H - 468, cw, 58, 29); else ctx.rect(W / 2 - cw / 2, H - 468, cw, 58); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.fillText(chip, W / 2, H - 429); ctx.fillStyle = '#111';
       ctx.textAlign = 'center';
       ctx.font = 'bold 64px Arial, sans-serif';
       var words = title.split(/\s+/), lines = [], line = '';
@@ -111,10 +111,10 @@
         if (ctx.measureText(test).width > W - 120 && line) { lines.push(line); line = word; } else line = test;
       });
       if (line) lines.push(line);
-      lines.slice(0, 3).forEach(function (l, i) { ctx.fillText(l, W / 2, H - 235 + i * 78); });
-      ctx.font = '34px Arial, sans-serif';
+      lines.slice(0, 3).forEach(function (l, i) { ctx.fillText(l, W / 2, H - 342 + i * 74); });
+      ctx.font = '700 34px Arial, sans-serif';
       ctx.fillStyle = '#555';
-      ctx.fillText(catLabel(), W / 2, H - 42);
+      var prod = product(); if (prod) ctx.fillText('Featuring: ' + prod, W / 2, H - 152); ctx.fillStyle = '#e60023'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(W / 2 - 260, H - 122, 520, 72, 36); else ctx.rect(W / 2 - 260, H - 122, 520, 72); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.font = '900 38px Arial, sans-serif'; ctx.fillText('TAP TO LEARN MORE →', W / 2, H - 74); ctx.fillStyle = '#666666'; ctx.font = '600 23px Arial, sans-serif'; ctx.fillText('Songlap Deals · #ad', W / 2, H - 18);
       if (status) status.textContent = 'Copyright-free image: ' + (item.license || 'Free license') + ' - ' + (item.title || 'Category photo') + '. Tap Download Pin to save.';
     };
     img.onerror = function () { if (status) status.textContent = 'That photo could not load - tap another gallery photo.'; };
