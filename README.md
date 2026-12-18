@@ -26,6 +26,6 @@ A 90-day Pinterest affiliate traffic planner by **Songlap Deals**. Pick a catego
 - 15 title suggestions by category + product/topic — click a title to fill the title box
 - Generate a full Pinterest post (title, SEO description, board, link, alt text, hashtags, #ad disclosure) and copy it in one click
 - Downloadable Pin image at exactly 1000 x 1500 PNG, 5 styles
-- Copyright-free category photos, varied per category with no repeats (used images are remembered on the device)
-- Automatic free image API fallback chain: Openverse (CC0/public domain) -> Wikimedia Commons (CC0/PD/CC BY) -> LoremFlickr -> Lorem Picsum -> gradient design; photo credit and license are shown in the post and on the image
+- Unlimited copyright-free category photos: curated photos first, then pooled free-API photos; used images are remembered on the device (up to 4,000) and the same photo never shows twice in a row
+- No-key free APIs only: Openverse (CC0/public domain, mature filtered) and Wikimedia Commons (CC0/PD/CC BY) with per-category queries, safety/relevance/license/size filters and paginated pools; curated photos are the final fallback. Pexels is not used because its API requires a key. Photo credit and license are shown in the post and on the image; category switches update product, title, post, gallery and photo immediately with stale results discarded
 - Small Support pill with Telegram and Gmail icons in the hero corner — scrolls away so it never blocks the tool
